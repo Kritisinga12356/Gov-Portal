@@ -2,7 +2,7 @@
 import "./App.css";
 import { Routes, Route, Navigate, Link } from "react-router-dom";
 import { useContext } from "react";
-import { AuthProvider, AuthContext } from "./context/AuthContext.jsx";
+import { AuthContext } from "./context/AuthContext.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import PortalPage from "./pages/PortalPage.jsx";
@@ -239,7 +239,7 @@ const AdminRoute = ({ children }) => {
 
 const App = () => {
   return (
-    <AuthProvider>
+    
       <Layout>
         <Routes>
           <Route path="/" element={<PortalPage />} />
@@ -257,7 +257,7 @@ const App = () => {
           />
         </Routes>
       </Layout>
-    </AuthProvider>
+  
   );
 };
 

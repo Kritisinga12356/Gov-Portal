@@ -1,12 +1,9 @@
-// frontend/src/pages/PortalPage.jsx
-
 import { useContext, useEffect, useState } from "react";
-import axios from "axios";
 import { format } from "date-fns";
 import { AuthContext } from "../context/AuthContext.jsx";
+import api from "../api/axios";
 
-const API = "http://localhost:5000/api";
-
+// ---------- Badge Color ----------
 const badgeColor = (type) => {
   switch (type) {
     case "website":
@@ -24,32 +21,37 @@ const badgeColor = (type) => {
 
 const PortalPage = () => {
   const { user } = useContext(AuthContext);
+
   const [resources, setResources] = useState([]);
   const [latestUpdates, setLatestUpdates] = useState([]);
   const [type, setType] = useState("");
   const [search, setSearch] = useState("");
 
+  // ---------- Fetch Resources ----------
   const fetchResources = async (filters = {}) => {
-    const headers = user
-      ? { Authorization: `Bearer ${user.token}` }
-      : undefined;
-
-    const res = await axios.get(`${API}/resources`, {
-      params: filters,
-      headers
-    });
-    setResources(res.data);
+    try {
+      const res = await api.get("/resources", {
+        params: filters
+      });
+      setResources(res.data);
+    } catch (err) {
+      console.error(
+        "fetchResources error:",
+        err?.response?.data || err.message
+      );
+    }
   };
 
+  // ---------- Fetch Latest Updates ----------
   const fetchLatestUpdates = async () => {
-    if (!user) return;
     try {
-      const res = await axios.get(`${API}/updates/latest`, {
-        headers: { Authorization: `Bearer ${user.token}` }
-      });
+      const res = await api.get("/updates/latest");
       setLatestUpdates(res.data);
-    } catch (e) {
-      console.error("latest updates error", e?.response?.data || e.message);
+    } catch (err) {
+      console.error(
+        "fetchLatestUpdates error:",
+        err?.response?.data || err.message
+      );
     }
   };
 
@@ -59,6 +61,7 @@ const PortalPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // ---------- Filter ----------
   const handleFilter = (e) => {
     e.preventDefault();
     const params = {};
@@ -67,23 +70,14 @@ const PortalPage = () => {
     fetchResources(params);
   };
 
-  // user ने portal खोल लिया → उसके लिए new badge हट जाए
+  // ---------- Mark Seen ----------
   const markSeen = async (id) => {
-    if (!user) return;
     try {
-      await axios.post(
-        `${API}/resources/${id}/mark-seen`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${user.token}`
-          }
-        }
-      );
+      await api.post(`/resources/${id}/mark-seen`);
       fetchResources({ type, search });
       fetchLatestUpdates();
-    } catch (e) {
-      console.error("markSeen failed", e?.response?.data || e.message);
+    } catch (err) {
+      console.error("markSeen error:", err?.response?.data || err.message);
     }
   };
 
@@ -94,11 +88,12 @@ const PortalPage = () => {
           All Government Services in One Place
         </h1>
         <p style={{ color: "#4b5563" }}>
-          सरकारी वेबसाइटें, योजनाएँ, नौकरियाँ और छात्रवृत्ति – सब कुछ एक ही पोर्टल में।
+          सरकारी वेबसाइटें, योजनाएँ, नौकरियाँ और छात्रवृत्ति – सब कुछ एक ही
+          पोर्टल में।
         </p>
       </header>
 
-      {/* Latest 20 updates section */}
+      {/* Latest Updates */}
       {latestUpdates.length > 0 && (
         <section
           style={{
@@ -141,92 +136,44 @@ const PortalPage = () => {
           >
             {latestUpdates.map((u) => (
               <div
-                key={u.id}
+                key={u._id}
                 style={{
                   padding: "10px 12px",
                   borderRadius: "8px",
                   border: "1px solid #e5e7eb",
-                  backgroundColor: "#f9fafb",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between"
+                  backgroundColor: "#f9fafb"
                 }}
               >
-                <div>
-                  <div
+                <div style={{ fontSize: "13px", fontWeight: 600 }}>
+                  {u.title}
+                </div>
+                <div style={{ fontSize: "12px", color: "#6b7280" }}>
+                  {u.publishedAt
+                    ? format(new Date(u.publishedAt), "dd MMM yyyy")
+                    : ""}
+                </div>
+                {u.link && (
+                  <a
+                    href={u.link}
+                    target="_blank"
+                    rel="noreferrer"
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: "4px"
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        padding: "2px 8px",
-                        borderRadius: "999px",
-                        backgroundColor: "#111827",
-                        color: "white",
-                        textTransform: "uppercase"
-                      }}
-                    >
-                      {u.resourceType || "PORTAL"}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        color: "#6b7280"
-                      }}
-                    >
-                      {u.publishedAt
-                        ? format(new Date(u.publishedAt), "dd MMM yyyy")
-                        : ""}
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      marginBottom: "4px"
-                    }}
-                  >
-                    {u.title}
-                  </div>
-                  <div
-                    style={{
+                      display: "inline-block",
+                      marginTop: "6px",
                       fontSize: "12px",
-                      color: "#4b5563",
-                      marginBottom: "4px"
+                      color: "#2563eb"
                     }}
                   >
-                    {u.resourceTitle}
-                  </div>
-                </div>
-                <div>
-                  {u.link && (
-                    <a
-                      href={u.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        fontSize: "12px",
-                        color: "#2563eb",
-                        textDecoration: "none",
-                        fontWeight: 500
-                      }}
-                    >
-                      Open notification
-                    </a>
-                  )}
-                </div>
+                    Open notification
+                  </a>
+                )}
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Filters + main portal cards */}
+      {/* Filters */}
       <form
         onSubmit={handleFilter}
         style={{
@@ -269,6 +216,7 @@ const PortalPage = () => {
             border: "1px solid #d1d5db"
           }}
         />
+
         <button
           type="submit"
           style={{
@@ -305,13 +253,9 @@ const PortalPage = () => {
                 borderRadius: "10px",
                 padding: "16px",
                 boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
                 position: "relative"
               }}
             >
-              {/* Corner badge: इस user के लिए कितने नए updates pending हैं */}
               {r.hasNew && (r.newCountForUser || 0) > 0 && (
                 <div
                   style={{
@@ -323,70 +267,55 @@ const PortalPage = () => {
                     borderRadius: "999px",
                     padding: "4px 8px",
                     fontSize: "12px",
-                    fontWeight: 600,
-                    boxShadow: "0 1px 2px rgba(0,0,0,0.25)"
+                    fontWeight: 600
                   }}
                 >
                   {r.newCountForUser}
                 </div>
               )}
 
-              <div>
-                <div
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "2px 8px",
+                  borderRadius: "999px",
+                  fontSize: "12px",
+                  color: "white",
+                  backgroundColor: badgeColor(r.type),
+                  marginBottom: "8px"
+                }}
+              >
+                {r.type.toUpperCase()}
+              </span>
+
+              <h2 style={{ fontSize: "18px", fontWeight: 600 }}>
+                {r.title}
+              </h2>
+
+              <p style={{ fontSize: "14px", color: "#4b5563" }}>
+                {r.description}
+              </p>
+
+              {r.url && (
+                <a
+                  href={r.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => markSeen(r._id)}
                   style={{
                     display: "inline-block",
-                    padding: "2px 8px",
-                    borderRadius: "999px",
-                    fontSize: "12px",
+                    marginTop: "8px",
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    backgroundColor: "#16a34a",
                     color: "white",
-                    backgroundColor: badgeColor(r.type),
-                    marginBottom: "8px"
+                    textDecoration: "none",
+                    fontSize: "14px"
                   }}
                 >
-                  {r.type.toUpperCase()}
-                </div>
-                <h2
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 600,
-                    marginBottom: "4px"
-                  }}
-                >
-                  {r.title}
-                </h2>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "#4b5563",
-                    marginBottom: "8px"
-                  }}
-                >
-                  {r.description}
-                </p>
-              </div>
-
-              <div>
-                {r.url && (
-                  <a
-                    href={r.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => markSeen(r._id)}
-                    style={{
-                      display: "inline-block",
-                      marginTop: "8px",
-                      padding: "6px 12px",
-                      borderRadius: "6px",
-                      backgroundColor: "#16a34a",
-                      color: "white",
-                      textDecoration: "none",
-                      fontSize: "14px"
-                    }}
-                  >
-                    Open Official Site
-                  </a>
-                )}
-              </div>
+                  Open Official Site
+                </a>
+              )}
             </div>
           ))}
         </div>

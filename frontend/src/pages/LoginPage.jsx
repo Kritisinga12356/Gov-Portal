@@ -5,7 +5,8 @@ import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
 
-const API = "http://localhost:5000/api";
+// const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL;
 
 const LoginPage = () => {
   const { login } = useContext(AuthContext);
@@ -21,7 +22,11 @@ const LoginPage = () => {
     setError("");
     try {
       const res = await axios.post(`${API}/auth/login`, form);
-      login(res.data);
+      
+     login({
+      token: res.data.token,
+      ...res.data.user
+    });
       navigate("/");
     } catch (err) {
       setError(
