@@ -6,3 +6,179 @@
   border-radius: 10px;
   margin-left: 8px;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* =========================
+   NAVBAR BASE (DESKTOP)
+========================= */
+.navbar {
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #020617;
+  color: white;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.7);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+/* =========================
+   MOBILE FIX
+========================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .nav-left {
+    justify-content: center;
+  }
+
+  .nav-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+
+.app-content {
+  padding: 24px 40px;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding: 16px;
+  }
+}
+
+
+/* =========================
+   FOOTER – GOV STYLE
+========================= */
+/* =========================
+   FOOTER – GOV STYLE
+========================= */
+.footer {
+  background: linear-gradient(135deg, #020617, #020617);
+  color: #e5e7eb;
+  margin-top: 48px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.footer-section h4 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.footer-logo-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: white;
+}
+
+.footer-logo-text {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.footer-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbd5f5;
+  margin-bottom: 8px;
+}
+
+.footer-desc.small {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #cbd5f5;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.footer-sep {
+  margin: 0 6px;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+}

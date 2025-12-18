@@ -17,16 +17,12 @@ const LoginPage = () => {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     try {
       const res = await axios.post(`${API}/auth/login`, form);
-      
-     login({
-      token: res.data.token,
-      ...res.data.user
-    });
+      login(res.data);
       navigate("/");
     } catch (err) {
       setError(
@@ -236,7 +232,9 @@ const LoginPage = () => {
         </div>
       </div>
     </div>
+  
   );
 };
+
 
 export default LoginPage;

@@ -7,11 +7,13 @@ import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import PortalPage from "./pages/PortalPage.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import { useLocation } from "react-router-dom";
+import Footer from "./components/Footer";
 
 
 const Layout = ({ children }) => {
   const { user, logout } = useContext(AuthContext);
-
+  const location = useLocation();
   return (
     <div
       style={{
@@ -22,21 +24,22 @@ const Layout = ({ children }) => {
       }}
     >
       <nav
-        style={{
-          padding: "14px 40px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          backgroundColor: "#020617",
-          color: "white",
-          boxShadow: "0 1px 4px rgba(15,23,42,0.7)",
-          position: "sticky",
-          top: 0,
-          zIndex: 20
-        }}
+        // style={{
+        //   padding: "14px 40px",
+        //   display: "flex",
+        //   alignItems: "center",
+        //   justifyContent: "space-between",
+        //   backgroundColor: "#020617",
+        //   color: "white",
+        //   boxShadow: "0 1px 4px rgba(15,23,42,0.7)",
+        //   position: "sticky",
+        //   top: 0,
+        //   zIndex: 20
+        // }}
+        className="navbar"
       >
         {/* Left: logo + title */}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div className="nav-left">
           <div
             style={{
               width: "32px",
@@ -67,12 +70,13 @@ const Layout = ({ children }) => {
 
         {/* Right: nav links + user */}
         <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "18px",
-            fontSize: "14px"
-          }}
+          // style={{
+          //   display: "flex",
+          //   alignItems: "center",
+          //   gap: "18px",
+          //   fontSize: "14px"
+          // }}
+           className="nav-right"
         >
           <Link
             to="/"
@@ -104,6 +108,8 @@ const Layout = ({ children }) => {
               <span>🛠️</span>
               <span>Admin</span>
             </Link>
+           
+
           )}
 
           {user ? (
@@ -215,14 +221,17 @@ const Layout = ({ children }) => {
       </nav>
 
       <div
-        style={{
-          padding: "24px 40px",
-          minHeight: "calc(100vh - 64px)",
-          boxSizing: "border-box"
-        }}
+        // style={{
+        //   padding: "24px 40px",
+        //   minHeight: "calc(100vh - 64px)",
+        //   boxSizing: "border-box"
+        // }}
+        className="app-content"
       >
         {children}
       </div>
+      {location.pathname === "/" && <Footer />}
+
     </div>
   );
 };

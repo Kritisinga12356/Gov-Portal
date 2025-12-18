@@ -5,9 +5,11 @@ import App from "./App.jsx";
 import AuthProvider from "./context/AuthContext.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
+  <React.StrictMode>
     <AuthProvider>
-      <App />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
     </AuthProvider>
-  </BrowserRouter>
+  </React.StrictMode>
 );

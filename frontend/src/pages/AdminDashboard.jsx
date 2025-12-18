@@ -5,7 +5,7 @@ import axios from "axios";
 import dayjs from "dayjs";
 import { AuthContext } from "../context/AuthContext.jsx";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL;
 
 const chipColor = (type) => {
   switch (type) {
@@ -67,7 +67,7 @@ const AdminDashboard = () => {
       url: "",
       description: ""
     });
-    fetchResources();
+    fetchResources(); 
   };
 
   const handleDelete = async (id) => {
